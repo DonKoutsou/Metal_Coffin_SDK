@@ -8,6 +8,7 @@ script = ExtResource("2_a3eh1")
 box = NodePath("VBoxContainer/SpinBox")
 
 [node name="SpinBox" type="SpinBox" parent="VBoxContainer" parent_id_path=PackedInt32Array(1560259221) index="1" unique_id=1574657274]
+custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 max_value = 1000.0
 alignment = 2
