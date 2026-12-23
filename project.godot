@@ -17,8 +17,15 @@ run/low_processor_mode=true
 config/icon="res://icon.svg"
 config/mod_dir=""
 
+[autoload]
+
+DispositionManagerSc="*uid://cuad168v6mleh"
+UiSoundManager="*uid://bdyunkmrrtpmv"
+
 [display]
 
+window/size/viewport_width=1500
+window/size/viewport_height=1150
 window/size/extend_to_title=true
 window/size/sharp_corners=true
 window/stretch/mode="canvas_items"

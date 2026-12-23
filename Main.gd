@@ -60,6 +60,8 @@ func _on_launch_pressed() -> void:
 	
 	LoadModScripts()
 	
+	DispositionManagerSc.DispRewards = load(dirs.ModDir + "/Configs/DispositionRewards.tres")
+	
 	var cBuilder = load(tool_picker_scene)
 	var cardB = cBuilder.instantiate()
 	add_child(cardB)

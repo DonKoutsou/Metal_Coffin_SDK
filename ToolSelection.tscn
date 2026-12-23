@@ -13,7 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ar6u5")
-toolScenes = Array[String](["uid://dh3bwvtubkl70", "uid://dh3bwvtubkl7h", "uid://b4vxxowyboii4"])
+toolScenes = Array[String](["uid://dh3bwvtubkl70", "uid://dh3bwvtubkl7h", "uid://b4vxxowyboii4", "uid://bni46rep6ub0v"])
 ButtonParrent = NodePath("PanelContainer/MarginContainer/VBoxContainer")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=500560109]
@@ -50,6 +50,7 @@ text = "Item Builder"
 
 [node name="Button4" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=649558359]
 layout_mode = 2
+text = "Captain Creator"
 
 [node name="Button5" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=292199560]
 layout_mode = 2
