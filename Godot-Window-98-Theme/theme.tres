@@ -134,7 +134,8 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
-region_rect = Rect2(0, 0, 16, 16)																
+region_rect = Rect2(0, 0, 16, 16)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_facoh"]
 texture = ExtResource("11_mgw23")
 texture_margin_left = 4.0
@@ -271,20 +272,6 @@ region_rect = Rect2(0, 0, 21, 21)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b4sq5"]
 bg_color = Color(0.752941, 0.752941, 0.752941, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_laivy"]
-content_margin_left = 6.0
-content_margin_top = 6.0
-content_margin_right = 6.0
-content_margin_bottom = 6.0
-texture = ExtResource("1_0yj33")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 4.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-region_rect = Rect2(0, 0, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x6vw7"]
 bg_color = Color(0, 0, 0.501961, 1)
@@ -587,7 +574,7 @@ GraphNode/styles/panel = SubResource("StyleBoxTexture_laivy")
 GraphNode/styles/panel_focus = SubResource("StyleBoxTexture_laivy")
 GraphNode/styles/panel_selected = SubResource("StyleBoxTexture_laivy")
 GraphNode/styles/titlebar = SubResource("StyleBoxTexture_laivy")
-GraphNode/styles/titlebar_selected = SubResource("StyleBoxTexture_laivy")																													 
+GraphNode/styles/titlebar_selected = SubResource("StyleBoxTexture_laivy")
 HScrollBar/icons/decrement = ExtResource("9_o6or4")
 HScrollBar/icons/decrement_highlight = ExtResource("9_o6or4")
 HScrollBar/icons/decrement_pressed = ExtResource("9_o6or4")

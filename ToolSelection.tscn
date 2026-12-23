@@ -5,7 +5,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eijp"]
 bg_color = Color(0, 0, 0.501961, 1)
 
-[node name="ToolSelection" type="Control" unique_id=1340723616 node_paths=PackedStringArray("ButtonParrent")]
+[node name="ToolSelection" type="Control" unique_id=1340723616 node_paths=PackedStringArray("ToolParent", "ButtonParrent")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ar6u5")
 toolScenes = Array[String](["uid://dh3bwvtubkl70", "uid://dh3bwvtubkl7h", "uid://b4vxxowyboii4", "uid://bni46rep6ub0v", "uid://c7olm28yv0d2v"])
+ToolParent = NodePath("VBoxContainer")
 ButtonParrent = NodePath("PanelContainer/MarginContainer/VBoxContainer")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=500560109]
@@ -55,3 +56,24 @@ text = "Captain Creator"
 [node name="Button5" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=292199560]
 layout_mode = 2
 text = "Dialogue Editor"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1236454327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1714445929]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=2000425935]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CloseTool" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1995834890]
+layout_mode = 2
+text = "X"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CloseTool" to="." method="_on_close_tool_pressed"]
