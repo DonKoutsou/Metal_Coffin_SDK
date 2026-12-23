@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://deq3ume1168c" path="res://CardBuilder/Properties/CardModule_Float_Property.tscn" id="8_tgquf"]
 [ext_resource type="PackedScene" uid="uid://4ixttwcew8em" path="res://CardBuilder/Properties/CardModule_String_Property.tscn" id="9_ep4xe"]
 [ext_resource type="PackedScene" uid="uid://c7smgltu25ih4" path="res://CardBuilder/Properties/CardModule_StringFile_Property.tscn" id="10_nkml3"]
+[ext_resource type="PackedScene" uid="uid://qwbhyhhw16qf" path="res://CardBuilder/Properties/CardModule_MultilineString_Property.tscn" id="10_y0o6l"]
 [ext_resource type="PackedScene" uid="uid://0sv7tkid28y1" path="res://CardBuilder/Properties/CardModule_Array_Property.tscn" id="11_flifv"]
 
 [node name="FoldableContainer" unique_id=811239154 instance=ExtResource("1_3c086")]
@@ -21,5 +22,6 @@ intScene = ExtResource("6_gvjdc")
 enumScene = ExtResource("7_kvx2e")
 floatScene = ExtResource("8_tgquf")
 stringScene = ExtResource("9_ep4xe")
+multiLineStringScene = ExtResource("10_y0o6l")
 stringFileScene = ExtResource("10_nkml3")
 arrayScene = ExtResource("11_flifv")
