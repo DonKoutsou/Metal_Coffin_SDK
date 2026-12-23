@@ -88,7 +88,7 @@ func Add_PASSIVE(newPassive : Card_Passive) -> void:
 	describedCard.Passive = newPassive
 	OnPropertyChanged()
 
-func Remove_PASSIVE(removedPassive : Card_Passive) -> void:
+func Remove_PASSIVE(_removedPassive : Card_Passive) -> void:
 	describedCard.Passive = null
 	OnPropertyChanged()
 
@@ -132,21 +132,12 @@ func Add_ONLEFTONHAND(newModule : CardModule) -> void:
 	describedCard.OnLeftOnHandModule = newModule
 	OnPropertyChanged()
 
-func Remove_ONLEFTONHAND(removedModule : CardModule) -> void:
+func Remove_ONLEFTONHAND(_removedModule : CardModule) -> void:
 	describedCard.OnLeftOnHandModule = null
 	OnPropertyChanged()
 
 func OnPropertyChanged() -> void:
-	ResaveCard()
 	CardUpdated.emit()
-
-##Make sure to save and add back the UID, since the file is saved outside the project it will never get a UID
-func ResaveCard() -> void:
-	var originalUID = CardHelper.get_uid_from_tres(describedCard.resource_path)
-	
-	ResourceSaver.save(describedCard, describedCard.resource_path)
-	CardHelper.write_uid_to_tres(describedCard.resource_path, originalUID)
-	print("Card Saved At {0}".format([describedCard.resource_path]))
 
 func AddSection(sectionName : String) -> CardModuleSection:
 	var section : CardModuleSection = simpleSectionScene.instantiate()

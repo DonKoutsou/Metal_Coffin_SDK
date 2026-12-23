@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://lg8paar8rn3w"]
+
+[ext_resource type="PackedScene" uid="uid://cgs0u1j4mhhx5" path="res://MetalEngineBase/Inventory/ItemDescriptor/ItemDescriptor.tscn" id="1_use1l"]
+[ext_resource type="Script" uid="uid://q52nswminenr" path="res://ItemBuilder/ib_item_descriptor.gd" id="2_tm8et"]
+
+[node name="ItemDesc" unique_id=784805534 instance=ExtResource("1_use1l")]
+script = ExtResource("2_tm8et")

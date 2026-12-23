@@ -215,8 +215,6 @@ func SetHappening(id : int) -> void:
 
 #-----------------------------------------------
 func HandleStage(stage : HappeningStage, connection : Array[BaseDialogueNode] = [], connectionIndex : int = 0) -> Array[BaseDialogueNode]:
-	var optionsSpace = 500 * stage.Options.size()
-	
 	var lastNodes : Array[BaseDialogueNode] = connection
 	for text : HappeningText in stage.Texts:
 		var newNode : StageDialogueNode = CreateDialogueNode()
@@ -408,7 +406,6 @@ func OnNodeConnected(from_node: StringName, from_port: int, to_node: StringName,
 				to.stage = from.stage
 				#to.textIndex = from.textIndex + 1
 				to.stage.Texts.append(to.text)
-				var next = GetNextStage(from)
 		
 		if (to is OptionDialogueNode):
 			if (to.option == null):
@@ -467,7 +464,7 @@ func OnNodeConnected(from_node: StringName, from_port: int, to_node: StringName,
 	
 
 #---------------------------------------------------------------------
-func OnNodeConectToEmpty(from_node: StringName, from_port: int, release_position: Vector2) -> void:
+func OnNodeConectToEmpty(_from_node: StringName, _from_port: int, _release_position: Vector2) -> void:
 	pass # Replace with function body.
 
 #----------------------------------------------------------------------
@@ -552,10 +549,10 @@ func GenerateHappening() -> void:
 func IsConnectedToBranch(node : BaseDialogueNode) -> bool:
 	var connections = graph.get_connection_list_from_node(node.name) 
 	for connectionInfo in connections:
-		var from : StringName = connectionInfo["from_node"]
-		var from_port : int = connectionInfo["from_port"]
+		#var from : StringName = connectionInfo["from_node"]
+		#var from_port : int = connectionInfo["from_port"]
 		var to : StringName = connectionInfo["to_node"]
-		var to_port : int = connectionInfo["to_port"]
+		#var to_port : int = connectionInfo["to_port"]
 		
 		if (to == node.name):
 			return true
@@ -581,8 +578,7 @@ func RecoverStageBranch(origin : StageDialogueNode) -> HappeningStage:
 			nextStage.ConfigureStage(stage, nextStage.text)
 		else:
 			var next = GetNext(current)
-			var allBranches : Array[HappeningStage]
-			
+
 			for g : BaseDialogueNode in next:
 				if (g is OptionDialogueNode):
 					var option = g.option
@@ -608,7 +604,7 @@ func RecoverStageBranch(origin : StageDialogueNode) -> HappeningStage:
 	
 #------------------------------------------------------------------
 func FindOrigin() -> BaseDialogueNode:
-	var random : BaseDialogueNode
+	var random : BaseDialogueNode = null
 	
 	while random == null:
 		var r = graph.get_children().pick_random()
@@ -629,9 +625,9 @@ func GetPrev(node : BaseDialogueNode) -> BaseDialogueNode:
 	var connections = graph.get_connection_list_from_node(node.name) 
 	for connectionInfo in connections:
 		var from : StringName = connectionInfo["from_node"]
-		var from_port : int = connectionInfo["from_port"]
+		#var from_port : int = connectionInfo["from_port"]
 		var to : StringName = connectionInfo["to_node"]
-		var to_port : int = connectionInfo["to_port"]
+		#var to_port : int = connectionInfo["to_port"]
 		
 		var toNode : BaseDialogueNode = graph.get_node(NodePath(to))
 		if (toNode != node):
@@ -649,9 +645,9 @@ func GetNext(node : BaseDialogueNode) -> Array[BaseDialogueNode]:
 	var connections = graph.get_connection_list_from_node(node.name) 
 	for connectionInfo in connections:
 		var from : StringName = connectionInfo["from_node"]
-		var from_port : int = connectionInfo["from_port"]
+		#var from_port : int = connectionInfo["from_port"]
 		var to : StringName = connectionInfo["to_node"]
-		var to_port : int = connectionInfo["to_port"]
+		#var to_port : int = connectionInfo["to_port"]
 		
 		var fromNode : BaseDialogueNode = graph.get_node(NodePath(from))
 		
@@ -668,9 +664,9 @@ func GetPrevStage(stage : StageDialogueNode) -> StageDialogueNode:
 	var connections = graph.get_connection_list_from_node(stage.name) 
 	for connectionInfo in connections:
 		var from : StringName = connectionInfo["from_node"]
-		var from_port : int = connectionInfo["from_port"]
+		#var from_port : int = connectionInfo["from_port"]
 		var to : StringName = connectionInfo["to_node"]
-		var to_port : int = connectionInfo["to_port"]
+		#var to_port : int = connectionInfo["to_port"]
 		
 		var toNode : BaseDialogueNode = graph.get_node(NodePath(to))
 		if (toNode != stage):
@@ -690,7 +686,7 @@ func GetNextStage(node : BaseDialogueNode, port : int = 0) -> StageDialogueNode:
 		var from : StringName = connectionInfo["from_node"]
 		var from_port : int = connectionInfo["from_port"]
 		var to : StringName = connectionInfo["to_node"]
-		var to_port : int = connectionInfo["to_port"]
+		#var to_port : int = connectionInfo["to_port"]
 		
 		if (from_port != port):
 			continue
@@ -783,9 +779,9 @@ func RecursevlyUpdateStage(node : StageDialogueNode, newStage : HappeningStage) 
 	var connections = graph.get_connection_list_from_node(node.name)
 	for connectionInfo in connections:
 		var from : StringName = connectionInfo["from_node"]
-		var from_port : int = connectionInfo["from_port"]
+		#var from_port : int = connectionInfo["from_port"]
 		var to : StringName = connectionInfo["to_node"]
-		var to_port : int = connectionInfo["to_port"]
+		#var to_port : int = connectionInfo["to_port"]
 		
 		var fromNode : BaseDialogueNode = graph.get_node(NodePath(from))
 		var toNode : BaseDialogueNode = graph.get_node(NodePath(to))

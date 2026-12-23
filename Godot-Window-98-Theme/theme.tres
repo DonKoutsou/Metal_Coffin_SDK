@@ -220,6 +220,18 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(0, 0, 23, 23)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p65in"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qyqha"]
 content_margin_left = 6.0
 texture = ExtResource("18_804gc")
@@ -623,6 +635,16 @@ LineEdit/icons/clear = null
 LineEdit/styles/focus = SubResource("StyleBoxTexture_15vrp")
 LineEdit/styles/normal = SubResource("StyleBoxTexture_2j3fx")
 LineEdit/styles/read_only = SubResource("StyleBoxTexture_wvc0o")
+MenuBar/colors/font_color = Color(0, 0, 0, 1)
+MenuBar/colors/font_disabled_color = Color(0.8745098, 0.8745098, 0.8745098, 1)
+MenuBar/colors/font_focus_color = Color(0, 0, 0, 1)
+MenuBar/colors/font_hover_color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+MenuBar/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+MenuBar/colors/font_outline_color = Color(0, 0, 0, 1)
+MenuBar/colors/font_pressed_color = Color(0, 0, 0, 1)
+MenuBar/constants/h_separation = 4
+MenuBar/constants/outline_size = 0
+MenuBar/styles/disabled = SubResource("StyleBoxFlat_p65in")
 MenuBar/styles/hover = SubResource("StyleBoxTexture_84iia")
 MenuBar/styles/normal = SubResource("StyleBoxTexture_84iia")
 MenuBar/styles/pressed = SubResource("StyleBoxTexture_6m8wx")
@@ -731,7 +753,7 @@ TextEdit/colors/search_result_color = Color(1, 1, 1, 1)
 TextEdit/colors/selection_color = Color(0, 0, 0.501961, 1)
 TextEdit/colors/word_highlighted_color = Color(1, 1, 1, 1)
 TextEdit/constants/caret_width = 1
-TextEdit/constants/line_spacing = 0
+TextEdit/constants/line_spacing = 2
 TextEdit/constants/outline_size = 0
 TextEdit/font_sizes/font_size = 11
 TextEdit/fonts/font = ExtResource("1_vei3r")

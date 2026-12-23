@@ -32,14 +32,14 @@ func _enter_tree() -> void:
 	for g in DispositionManager.Dispositions:
 		var slider : CapCrStatSlider = StatScene.instantiate()
 		DispSliderParent.add_child(slider)
-		slider.SetDataCustom(1, "", g, 0, 0.1)
+		slider.SetDataCustom(1, "", g, STAT_CONST.STATS.FUEL_TANK, 0.1)
 		slider.StatChanged.connect(DispositionChanged.bind(DispositionManager.Dispositions[g]))
 		
 	RefreshCharacters()
 	RefrshExistingItems()
 	Inventory.BoxSelected.connect(ItemSelected)
 
-func DispositionChanged(Stat : STAT_CONST.STATS, newValue : float, disp : DispositionManager.Dispositions):
+func DispositionChanged(_Stat : STAT_CONST.STATS, newValue : float, disp : DispositionManager.Dispositions):
 	CurrentlySelectedCap.disp[disp] = newValue
 	UpdateInventoryBoxes()
 	UpdateDispositionSliders()
@@ -347,7 +347,7 @@ func _on_cap_name_text_changed() -> void:
 			#FindSliderWithStat(g.UpgradeName).AddToItemStat(g.UpgradeAmmount, g.PenaltyAmmount)
 
 #------------------------------------------------------------
-func FindSliderWithStat(St : STAT_CONST.STATS) -> CapCrStatSlider:
+func FindSliderWithStat(_St : STAT_CONST.STATS) -> CapCrStatSlider:
 
 	return null
 
@@ -393,14 +393,14 @@ func _on_show_it_stats_toggled(toggled_on: bool) -> void:
 
 #------------------------------------------------------------
 func _on_starting_funds_value_changed(value: float) -> void:
-	CurrentlySelectedCap.ProvidingFunds = value
+	CurrentlySelectedCap.ProvidingFunds = roundi(value)
 	SaveCurrentCap()
 	print("StartingFundsUpdated " + var_to_str(value))
 
 #------------------------------------------------------------
 func _on_inventory_ship_stats_stat_changed(stat : STAT_CONST.STATS, value : float) -> void:
 	if (stat == STAT_CONST.STATS.VALUE):
-		CurrentlySelectedCap.ProvidingFunds = value
+		CurrentlySelectedCap.ProvidingFunds = roundi(value)
 	else:
 		CurrentlySelectedCap._GetStat(stat).StatBase = value
 	UpdateInventoryBoxes()

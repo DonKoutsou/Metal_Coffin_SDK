@@ -7,6 +7,7 @@ class_name CardModuleProperty
 @export var resetButton : Button
 
 
+@warning_ignore("unused_signal")
 signal PropertyChanged(pName : String, newValue : Variant)
 signal RemoveRequest(value : Variant)
 signal ResetRequest
@@ -14,7 +15,7 @@ signal ResetRequest
 var propertyName : String
 var propertyValue : Variant
 
-func SetMax(newMax : Variant) -> void:
+func SetMax(_newMax : Variant) -> void:
 	pass
 
 func ToggleReset(t : bool) -> void:

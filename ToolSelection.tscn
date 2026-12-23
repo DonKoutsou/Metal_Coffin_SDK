@@ -1,9 +1,31 @@
 [gd_scene format=3 uid="uid://bjxljx6b7t2gf"]
 
 [ext_resource type="Script" uid="uid://c6aywm35eoe76" path="res://tool_selection.gd" id="1_ar6u5"]
+[ext_resource type="Texture2D" uid="uid://dys6hyi3uf27y" path="res://Godot-Window-98-Theme/textures/window.png" id="2_yds25"]
+[ext_resource type="Texture2D" uid="uid://ck7wkj4qk44os" path="res://Godot-Window-98-Theme/textures/button_normal.png" id="3_lwk7r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eijp"]
 bg_color = Color(0, 0, 0.501961, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lwk7r"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_yds25")
+texture_margin_left = 4.0
+texture_margin_top = 29.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+expand_margin_top = 15.0
+region_rect = Rect2(0, 0, 480, 48)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lt6r4"]
+texture = ExtResource("3_lwk7r")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 
 [node name="ToolSelection" type="Control" unique_id=1340723616 node_paths=PackedStringArray("ToolParent", "ButtonParrent")]
 layout_mode = 3
@@ -15,7 +37,7 @@ grow_vertical = 2
 script = ExtResource("1_ar6u5")
 toolScenes = Array[String](["uid://dh3bwvtubkl70", "uid://dh3bwvtubkl7h", "uid://b4vxxowyboii4", "uid://bni46rep6ub0v", "uid://c7olm28yv0d2v"])
 ToolParent = NodePath("VBoxContainer")
-ButtonParrent = NodePath("PanelContainer/MarginContainer/VBoxContainer")
+ButtonParrent = NodePath("PanelContainer/MarginContainer/PanelContainer2/VBoxContainer2/VBoxContainer")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=500560109]
 layout_mode = 1
@@ -33,27 +55,43 @@ theme_override_constants/margin_top = 150
 theme_override_constants/margin_right = 150
 theme_override_constants/margin_bottom = 150
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=634123718]
+[node name="PanelContainer2" type="PanelContainer" parent="PanelContainer/MarginContainer" unique_id=1195152719]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_lwk7r")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/MarginContainer/PanelContainer2" unique_id=1839902190]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/PanelContainer2/VBoxContainer2" unique_id=238433513]
+layout_mode = 2
+text = "Pick a tool to start editing your mod"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/PanelContainer2/VBoxContainer2" unique_id=634123718]
 layout_mode = 2
 alignment = 1
 
-[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=780934179]
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/PanelContainer2/VBoxContainer2/VBoxContainer" unique_id=780934179]
 layout_mode = 2
 text = "Card Builder"
 
-[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1170765953]
+[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/PanelContainer2/VBoxContainer2/VBoxContainer" unique_id=1170765953]
 layout_mode = 2
 text = "Palette Creator"
 
-[node name="Button3" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2128542886]
+[node name="Button3" type="Button" parent="PanelContainer/MarginContainer/PanelContainer2/VBoxContainer2/VBoxContainer" unique_id=2128542886]
 layout_mode = 2
 text = "Item Builder"
 
-[node name="Button4" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=649558359]
+[node name="Button4" type="Button" parent="PanelContainer/MarginContainer/PanelContainer2/VBoxContainer2/VBoxContainer" unique_id=649558359]
 layout_mode = 2
 text = "Captain Creator"
 
-[node name="Button5" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=292199560]
+[node name="Button5" type="Button" parent="PanelContainer/MarginContainer/PanelContainer2/VBoxContainer2/VBoxContainer" unique_id=292199560]
 layout_mode = 2
 text = "Dialogue Editor"
 
@@ -71,6 +109,7 @@ layout_mode = 2
 [node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=2000425935]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_lt6r4")
 
 [node name="CloseTool" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1995834890]
 layout_mode = 2

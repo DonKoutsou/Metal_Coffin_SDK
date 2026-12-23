@@ -105,7 +105,7 @@ func _on_world_view_setting_world_view_changed(newWorldView: WorldView.WorldView
 
 
 func _on_world_view_setting_2_worldview_check_ammount_changed(newAmm: float) -> void:
-	option.CheckDifficulty = newAmm
+	option.CheckDifficulty = roundi(newAmm)
 	
 	currentlyUpdating = true
 	option.emit_changed()
@@ -154,5 +154,5 @@ func _on_option_picker_changed(t: String) -> void:
 		ConfigureOption(opt)
 
 
-func _on_event_picker_changed(t: String) -> void:
+func _on_event_picker_changed(_t: String) -> void:
 	pass # Replace with function body.

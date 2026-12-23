@@ -142,7 +142,7 @@ func HandleProperty(prop : Dictionary, obj : Object) -> Control:
 	var type : Variant.Type = prop["type"]
 	var hint : PropertyHint = prop["hint"]
 	var hintString : String = prop["hint_string"]
-	var usage : PropertyUsageFlags = prop["usage"]
+	#var usage : PropertyUsageFlags = prop["usage"]
 		
 	var moduleDesc : CardModuleProperty
 	match (type):

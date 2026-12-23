@@ -10,8 +10,19 @@ var items : Dictionary[Item, Dictionary]
 
 var currentItem : int = 0
 
+var undo : UndoRedo
+
 func _ready() -> void:
+	undo = UndoRedo.new()
 	UpdateItems()
+	
+func _input(event: InputEvent) -> void:
+	if (event.is_action_pressed("Undo")):
+		if (undo.has_undo()):
+			undo.undo()
+	if (event.is_action_pressed("Redo")):
+		undo.redo()
+		
 #--------------------------------------------------------
 ##Checks happening directory and pulls all of them out
 func UpdateItems() -> void:
@@ -89,32 +100,20 @@ func UpdateItems() -> void:
 				needResave = true
 
 			if (needResave):
-				ResaveItem(g)
+				save_item(g)
 				
 				
 	SetItem(currentItem)
 
-func ResaveItem(it : Item) -> void:
-	var prevUID = ItemHelper.get_uid_from_tres(it.resource_path)
-	
-	ResourceSaver.save(it, it.resource_path)
-	ItemHelper.write_uid_to_tres(it.resource_path, prevUID)
-	
-	print("Item Saved At {0}".format([it.resource_path]))
-
 func _on_open_item_index_pressed(index: int) -> void:
-	currentItem = index
 	SetItem(index)
 	
 	
 func SetItem(itIndex : int) -> void:
+	currentItem = itIndex
 	var it = items.keys()[itIndex]
 	desc.SetManual(it)
 	propDesc.ConfigureItem(it, items[it]["Merch"])
-
-
-func _on_panel_container_item_updated() -> void:
-	desc.SetManual(items.keys()[currentItem])
 
 
 func _on_new_item_index_pressed(index: int) -> void:
@@ -162,3 +161,21 @@ func _on_new_item_index_pressed(index: int) -> void:
 		SetItem(items.size())
 	
 	ResourceSaver.save(newItem, f)
+
+func save_item(it : Item) -> void:
+	var prevUID = ItemHelper.get_uid_from_tres(it.resource_path)
+	
+	ResourceSaver.save(it, it.resource_path)
+	ItemHelper.write_uid_to_tres(it.resource_path, prevUID)
+	
+	print("Item Saved At {0}".format([it.resource_path]))
+	
+	var prevMerchUID = ItemHelper.get_uid_from_tres(it.resource_path)
+	
+	ResourceSaver.save(it, it.resource_path)
+	ItemHelper.write_uid_to_tres(it.resource_path, prevMerchUID)
+	
+	print("Item Saved At {0}".format([it.resource_path]))
+
+func _on_item_updated() -> void:
+	save_item(items.keys()[currentItem])

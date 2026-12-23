@@ -5,6 +5,7 @@ class_name ItemPropertyDescriptor
 @export var simpleSectionScene : PackedScene
 
 signal ItemUpdated
+signal SaveItem(it : Item)
 
 var describedItem : Item
 var describedMerch : MerchandiseInfo
@@ -70,23 +71,8 @@ func MoveDown(moved : Resource, arr : Array) -> void:
 	OnPropertyChanged()
 
 func OnPropertyChanged() -> void:
-	ResaveCard()
+	SaveItem.emit(describedItem)
 	ItemUpdated.emit()
-
-func ResaveCard() -> void:
-	var prevUID = ItemHelper.get_uid_from_tres(describedItem.resource_path)
-	
-	ResourceSaver.save(describedItem, describedItem.resource_path)
-	ItemHelper.write_uid_to_tres(describedItem.resource_path, prevUID)
-	
-	print("Item Saved At {0}".format([describedItem.resource_path]))
-	
-	var prevMerchUID = ItemHelper.get_uid_from_tres(describedMerch.resource_path)
-	
-	ResourceSaver.save(describedMerch, describedMerch.resource_path)
-	ItemHelper.write_uid_to_tres(describedMerch.resource_path, prevMerchUID)
-	
-	print("Item Saved At {0}".format([describedMerch.resource_path]))
 
 func AddSection(sectionName : String) -> CardModuleSection:
 	var section : CardModuleSection = simpleSectionScene.instantiate()

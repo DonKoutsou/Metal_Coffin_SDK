@@ -7,7 +7,10 @@
 script = ExtResource("2_quv38")
 box = NodePath("VBoxContainer/CheckBox")
 
-[node name="CheckBox" type="CheckBox" parent="VBoxContainer" parent_id_path=PackedInt32Array(1560259221) index="1" unique_id=1398149724]
+[node name="Label" parent="VBoxContainer" parent_id_path=PackedInt32Array(1560259221) index="1" unique_id=1656817199]
+size_flags_horizontal = 2
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer" parent_id_path=PackedInt32Array(1560259221) index="2" unique_id=1398149724]
 layout_mode = 2
 size_flags_horizontal = 8
 

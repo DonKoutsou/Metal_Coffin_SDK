@@ -58,6 +58,7 @@ func _on_popup_menu_index_pressed(index: int) -> void:
 
 func _on_panel_container_3_card_updated() -> void:
 	SetCard(cards[currentCard])
+	ResaveCard()
 
 ##Make sure to save and add back the UID, since the file is saved outside the project it will never get a UID
 func ResaveCard() -> void:

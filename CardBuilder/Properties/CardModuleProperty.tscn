@@ -33,7 +33,6 @@ expand_icon = true
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=1656817199]
 layout_mode = 2
 size_flags_horizontal = 10
-theme_override_font_sizes/font_size = 16
 text = "Property Name"
 
 [node name="Remove" type="Button" parent="VBoxContainer" unique_id=977116114]

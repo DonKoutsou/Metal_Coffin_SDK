@@ -3,6 +3,7 @@ extends GraphNode
 
 class_name BaseDialogueNode
 
+@warning_ignore("unused_signal")
 signal Changed
 
 func _on_delete_request() -> void:

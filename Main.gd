@@ -80,7 +80,12 @@ func _on_project_picker_changed(t: String) -> void:
 
 #----------------------------------------------------------------------
 static func LoadModScripts() -> void:
-	var modCardModuleDir = Main.dirs.ModDir + "/MetalEngineBase/Cardfight/Card/"
+	var modCardModuleDir = Main.dirs.ModDir + "/MetalEngineBase/Cardfight/"
+	var modInventoryDir = Main.dirs.ModDir + "/MetalEngineBase/Inventory/"
+	var shipDir = Main.dirs.ModDir + "/MetalEngineBase/Ship/"
+	var distDir = Main.dirs.ModDir + "/MetalEngineBase/Disposition/"
+	var happenindDir = Main.dirs.ModDir + "/MetalEngineBase/Happenings/"
+	var worldViewDir = Main.dirs.ModDir + "/MetalEngineBase/WorldView/"
 	
 	var existingClasses: Dictionary[String, String]
 	
@@ -99,7 +104,7 @@ static func LoadModScripts() -> void:
 		var class_path: String = info["path"]
 		existingClasses[clName] = class_path
 	
-	var DirsToExplore :Array[String] = [modCardModuleDir]
+	var DirsToExplore :Array[String] = [modCardModuleDir, modInventoryDir, shipDir, distDir, happenindDir, worldViewDir]
 	for g in DirsToExplore:
 		var dir = DirAccess.open(g)
 		if dir:

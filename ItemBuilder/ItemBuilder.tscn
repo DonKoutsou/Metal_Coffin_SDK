@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b4vxxowyboii4"]
 
 [ext_resource type="Script" uid="uid://3knu1jfiryj" path="res://ItemBuilder/item_builder.gd" id="1_76r27"]
-[ext_resource type="PackedScene" uid="uid://cgs0u1j4mhhx5" path="res://MetalEngineBase/Inventory/ItemDescriptor/ItemDescriptor.tscn" id="2_qe8f8"]
 [ext_resource type="Script" uid="uid://bcrnrsyr12m2a" path="res://MetalEngineBase/Utils/InputScroll.gd" id="3_1mbpi"]
 [ext_resource type="PackedScene" uid="uid://7e4dyp84m12f" path="res://ItemBuilder/ItemPropertyDescriptor.tscn" id="3_20hgq"]
+[ext_resource type="PackedScene" uid="uid://lg8paar8rn3w" path="res://ItemBuilder/IB_ItemDescriptor.tscn" id="3_w07ne"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w07ne"]
 bg_color = Color(0, 0, 0.501961, 1)
@@ -18,20 +18,25 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_w07ne")
 script = ExtResource("1_76r27")
-Menu = NodePath("VBoxContainer/HBoxContainer/MenuBar/Open Item")
-desc = NodePath("VBoxContainer/HBoxContainer2/ItemDesc")
-propDesc = NodePath("VBoxContainer/HBoxContainer2/InputScroll/PanelContainer")
+Menu = NodePath("HBoxContainer2/VBoxContainer/HBoxContainer/MenuBar/Open Item")
+desc = NodePath("HBoxContainer2/VBoxContainer/ItemDesc2")
+propDesc = NodePath("HBoxContainer2/InputScroll/PanelContainer")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1259687579]
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=293353873]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer2" unique_id=1259687579]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer2/VBoxContainer" unique_id=1476500409]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1476500409]
+[node name="MenuBar" type="MenuBar" parent="HBoxContainer2/VBoxContainer/HBoxContainer" unique_id=1834920244]
 layout_mode = 2
 
-[node name="MenuBar" type="MenuBar" parent="VBoxContainer/HBoxContainer" unique_id=1834920244]
-layout_mode = 2
-
-[node name="NewItem" type="PopupMenu" parent="VBoxContainer/HBoxContainer/MenuBar" unique_id=1168679877]
+[node name="NewItem" type="PopupMenu" parent="HBoxContainer2/VBoxContainer/HBoxContainer/MenuBar" unique_id=1168679877]
 item_count = 4
 item_0/text = "Item"
 item_0/id = 0
@@ -42,24 +47,22 @@ item_2/id = 2
 item_3/text = "Ammo Item"
 item_3/id = 3
 
-[node name="Open Item" type="PopupMenu" parent="VBoxContainer/HBoxContainer/MenuBar" unique_id=1589073430]
+[node name="Open Item" type="PopupMenu" parent="HBoxContainer2/VBoxContainer/HBoxContainer/MenuBar" unique_id=1589073430]
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=293353873]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="ItemDesc" parent="VBoxContainer/HBoxContainer2" unique_id=784805534 instance=ExtResource("2_qe8f8")]
+[node name="ItemDesc2" parent="HBoxContainer2/VBoxContainer" unique_id=784805534 instance=ExtResource("3_w07ne")]
 layout_mode = 2
 
-[node name="InputScroll" type="ScrollContainer" parent="VBoxContainer/HBoxContainer2" unique_id=540609037]
+[node name="InputScroll" type="ScrollContainer" parent="HBoxContainer2" unique_id=540609037]
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("3_1mbpi")
 metadata/_custom_type_script = "uid://bcrnrsyr12m2a"
 
-[node name="PanelContainer" parent="VBoxContainer/HBoxContainer2/InputScroll" unique_id=418599723 instance=ExtResource("3_20hgq")]
+[node name="PanelContainer" parent="HBoxContainer2/InputScroll" unique_id=418599723 instance=ExtResource("3_20hgq")]
 layout_mode = 2
 size_flags_vertical = 3
 
-[connection signal="index_pressed" from="VBoxContainer/HBoxContainer/MenuBar/NewItem" to="." method="_on_new_item_index_pressed"]
-[connection signal="index_pressed" from="VBoxContainer/HBoxContainer/MenuBar/Open Item" to="." method="_on_open_item_index_pressed"]
+[connection signal="index_pressed" from="HBoxContainer2/VBoxContainer/HBoxContainer/MenuBar/NewItem" to="." method="_on_new_item_index_pressed"]
+[connection signal="index_pressed" from="HBoxContainer2/VBoxContainer/HBoxContainer/MenuBar/Open Item" to="." method="_on_open_item_index_pressed"]
+[connection signal="ItemUpdated" from="HBoxContainer2/InputScroll/PanelContainer" to="." method="_on_item_updated"]
+[connection signal="SaveItem" from="HBoxContainer2/InputScroll/PanelContainer" to="." method="save_item"]

@@ -35,4 +35,5 @@ func _tool_button_pressed(index : int) -> void:
 
 func _on_close_tool_pressed() -> void:
 	ToolParent.visible = false
+	currentToolIndex = -1
 	currentTool.queue_free()
