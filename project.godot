@@ -24,6 +24,12 @@ window/size/sharp_corners=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[file_customization]
+
+folder_colors={
+"res://MetalEngineBase/": "yellow"
+}
+
 [gui]
 
 theme/custom="uid://dq36vara0cacl"
@@ -52,4 +58,5 @@ Click={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=3
 rendering_device/driver.windows="d3d12"

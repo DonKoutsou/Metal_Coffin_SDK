@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://irv52igireqs"]
+
+[ext_resource type="PackedScene" uid="uid://dnytm8gnyrtee" path="res://CardBuilder/FoldableContainer/FoldableContainer2.tscn" id="1_3c086"]
+[ext_resource type="Script" uid="uid://d3c62ighsv3cg" path="res://CardBuilder/Sections/card_module_section.gd" id="2_y0o6l"]
+[ext_resource type="PackedScene" uid="uid://c4e6wudbswyv5" path="res://CardBuilder/ModuleDescriptor/CardModuleFoldableDescriptor.tscn" id="3_k0uw7"]
+[ext_resource type="PackedScene" uid="uid://c80g42efitwbf" path="res://CardBuilder/ModuleDescriptor/CardPassiveModuleFoldableDescriptor.tscn" id="4_a506g"]
+[ext_resource type="PackedScene" uid="uid://cton060uqs6el" path="res://CardBuilder/Properties/CardModule_Boolean_Property.tscn" id="5_8ohmn"]
+[ext_resource type="PackedScene" uid="uid://csmy1kwmds8pf" path="res://CardBuilder/Properties/CardModule_Int_Property.tscn" id="6_gvjdc"]
+[ext_resource type="PackedScene" uid="uid://onpsyg2ilvtb" path="res://CardBuilder/Properties/CardModule_Enum_Property.tscn" id="7_kvx2e"]
+[ext_resource type="PackedScene" uid="uid://deq3ume1168c" path="res://CardBuilder/Properties/CardModule_Float_Property.tscn" id="8_tgquf"]
+[ext_resource type="PackedScene" uid="uid://4ixttwcew8em" path="res://CardBuilder/Properties/CardModule_String_Property.tscn" id="9_ep4xe"]
+[ext_resource type="PackedScene" uid="uid://c7smgltu25ih4" path="res://CardBuilder/Properties/CardModule_StringFile_Property.tscn" id="10_nkml3"]
+[ext_resource type="PackedScene" uid="uid://0sv7tkid28y1" path="res://CardBuilder/Properties/CardModule_Array_Property.tscn" id="11_flifv"]
+
+[node name="FoldableContainer" unique_id=811239154 instance=ExtResource("1_3c086")]
+script = ExtResource("2_y0o6l")
+moduleDescriptorScene = ExtResource("3_k0uw7")
+passiveModuleDescriptorScene = ExtResource("4_a506g")
+boolScene = ExtResource("5_8ohmn")
+intScene = ExtResource("6_gvjdc")
+enumScene = ExtResource("7_kvx2e")
+floatScene = ExtResource("8_tgquf")
+stringScene = ExtResource("9_ep4xe")
+stringFileScene = ExtResource("10_nkml3")
+arrayScene = ExtResource("11_flifv")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c4e6wudbswyv5"]
+
+[ext_resource type="PackedScene" uid="uid://bemimbr7tp5g" path="res://CardBuilder/FoldableContainer/FoldableContainer.tscn" id="1_elojw"]
+[ext_resource type="Script" uid="uid://dtt2qns7nvdiy" path="res://CardBuilder/ModuleDescriptor/card_module_descriptor.gd" id="2_it5xk"]
+
+[node name="FoldableContainer" unique_id=811239154 node_paths=PackedStringArray("modulePropertiesParent") instance=ExtResource("1_elojw")]
+script = ExtResource("2_it5xk")
+modulePropertiesParent = NodePath("VBoxContainer/MarginContainer/VBoxContainer")

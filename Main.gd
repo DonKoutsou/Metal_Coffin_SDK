@@ -2,7 +2,7 @@ extends Control
 
 class_name Main
 
-@export_file() var cardBuilderScene : String
+@export_file() var tool_picker_scene : String
 @export var projectPicker : ResourcePicker
 @export var basePackPicker : ResourcePicker
 
@@ -60,9 +60,8 @@ func _on_launch_pressed() -> void:
 	
 	LoadModScripts()
 	
-	var cBuilder = load(cardBuilderScene)
-	var cardB : CardBuilder = cBuilder.instantiate()
-	cardB.startingDir = dirs.ModDir
+	var cBuilder = load(tool_picker_scene)
+	var cardB = cBuilder.instantiate()
 	add_child(cardB)
 
 #----------------------------------------------------------------------

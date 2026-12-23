@@ -1,0 +1,31 @@
+extends Control
+
+class_name ToolSelection
+
+@export_file("*.tscn") var toolScenes : Array[String] = []
+
+@export var ButtonParrent : Control
+enum Tool {
+	CARD_BUILDER,
+	PALETTE_CREATOR,
+}
+
+var currentTool : Node
+var currentToolIndex : int = -1
+
+func _ready() -> void:
+	for g in ButtonParrent.get_child_count():
+		var child : Button = ButtonParrent.get_child(g)
+		child.pressed.connect(_tool_button_pressed.bind(g))
+
+func _tool_button_pressed(index : int) -> void:
+	if (index == currentToolIndex):
+		return
+	
+	if (currentTool):
+		currentTool.queue_free()
+	currentToolIndex = index
+	
+	var newTool : PackedScene = load(toolScenes[currentToolIndex])
+	currentTool = newTool.instantiate()
+	add_child(currentTool)

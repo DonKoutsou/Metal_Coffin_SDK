@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bjxljx6b7t2gf"]
+
+[ext_resource type="Script" uid="uid://c6aywm35eoe76" path="res://tool_selection.gd" id="1_ar6u5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8eijp"]
+bg_color = Color(0, 0, 0.501961, 1)
+
+[node name="ToolSelection" type="Control" unique_id=1340723616 node_paths=PackedStringArray("ButtonParrent")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ar6u5")
+toolScenes = Array[String](["uid://dh3bwvtubkl70", "uid://dh3bwvtubkl7h"])
+ButtonParrent = NodePath("PanelContainer/MarginContainer/VBoxContainer")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=500560109]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8eijp")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1876524569]
+layout_mode = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 150
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=634123718]
+layout_mode = 2
+alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=780934179]
+layout_mode = 2
+text = "Card Builder"
+
+[node name="Button2" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1170765953]
+layout_mode = 2
+text = "Palette Creator"
+
+[node name="Button3" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2128542886]
+layout_mode = 2
+
+[node name="Button4" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=649558359]
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=292199560]
+layout_mode = 2
+
+[node name="Button6" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1238135383]
+layout_mode = 2
+
+[node name="Button7" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1189676580]
+layout_mode = 2

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dxcb4jqvwpj38"]
+
+[ext_resource type="PackedScene" uid="uid://cg2ofk6jjjdtp" path="res://CardBuilder/Properties/CardModuleProperty.tscn" id="1_dpcm2"]
+[ext_resource type="Script" uid="uid://cep43vq247swa" path="res://CardBuilder/Properties/card_module_damage_info_property.gd" id="2_t5q6w"]
+
+[node name="PanelContainer" unique_id=2071651446 node_paths=PackedStringArray("damageTypeOptions", "calcOptions", "selfcalcOptions") instance=ExtResource("1_dpcm2")]
+script = ExtResource("2_t5q6w")
+damageTypeOptions = NodePath("VBoxContainer/DamageType")
+calcOptions = NodePath("VBoxContainer/CalculationMode")
+selfcalcOptions = NodePath("VBoxContainer/SelfCalculationMode")
+
+[node name="DamageType" type="OptionButton" parent="VBoxContainer" parent_id_path=PackedInt32Array(1560259221) index="1" unique_id=1194052238]
+layout_mode = 2
+
+[node name="CalculationMode" type="OptionButton" parent="VBoxContainer" parent_id_path=PackedInt32Array(1560259221) index="2" unique_id=1927893504]
+layout_mode = 2
+
+[node name="SelfCalculationMode" type="OptionButton" parent="VBoxContainer" parent_id_path=PackedInt32Array(1560259221) index="3" unique_id=1128788243]
+layout_mode = 2
