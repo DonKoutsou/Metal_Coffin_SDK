@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cc46dbpqtqa51"]
+
+[ext_resource type="PackedScene" uid="uid://du7aw36nkpvhd" path="res://DialogueEditor/Nodes/Option_Dialogue_Node.tscn" id="1_illsl"]
+[ext_resource type="Script" uid="uid://dvfyx6s7netn8" path="res://DialogueEditor/Nodes/DroneOptionDialogueNode.gd" id="2_mfiny"]
+[ext_resource type="Texture2D" uid="uid://bkl12e2lf6a71" path="res://Godot-Window-98-Theme/textures/panel_container.png" id="2_pqd5q"]
+[ext_resource type="PackedScene" uid="uid://sf4cxl8op2tv" path="res://MetalEngineBase/Utils/ResourcePicker.tscn" id="3_ytu11"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pqd5q"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("2_pqd5q")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 16, 16)
+modulate_color = Color(0, 0.85000014, 1, 1)
+
+[node name="BaseDialogueNode" unique_id=462244291 node_paths=PackedStringArray("DronePicker") instance=ExtResource("1_illsl")]
+theme_override_styles/titlebar = SubResource("StyleBoxTexture_pqd5q")
+theme_override_styles/titlebar_selected = SubResource("StyleBoxTexture_pqd5q")
+script = ExtResource("2_mfiny")
+DronePicker = NodePath("VBoxContainer/DronePicker")
+
+[node name="Label3" type="Label" parent="VBoxContainer" parent_id_path=PackedInt32Array(887160852) index="0" unique_id=43407719]
+layout_mode = 2
+text = "Captain Reward"
+
+[node name="DronePicker" parent="VBoxContainer" parent_id_path=PackedInt32Array(887160852) index="1" unique_id=64028817 instance=ExtResource("3_ytu11")]
+layout_mode = 2
+size_flags_vertical = 1
+resource_Tyoes = PackedStringArray("*.tres")
+
+[node name="EventPicker" parent="VBoxContainer/FoldableContainer3" parent_id_path=PackedInt32Array(1259064305) index="0" unique_id=1012211546]
+resource_Tyoes = PackedStringArray()
+
+[connection signal="Changed" from="VBoxContainer/DronePicker" to="." method="_on_drone_picker_changed"]

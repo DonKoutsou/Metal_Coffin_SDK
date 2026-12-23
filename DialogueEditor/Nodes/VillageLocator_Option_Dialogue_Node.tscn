@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bimhkxi6xqud2"]
+
+[ext_resource type="PackedScene" uid="uid://bufavwhp5d2x8" path="res://DialogueEditor/Nodes/BaseDialogueNode.tscn" id="1_qbeot"]
+[ext_resource type="Texture2D" uid="uid://bkl12e2lf6a71" path="res://Godot-Window-98-Theme/textures/panel_container.png" id="2_m6ys5"]
+[ext_resource type="Script" uid="uid://b04qwi3kxalch" path="res://DialogueEditor/Nodes/Village_Location_option_dialogue_node.gd" id="2_qbeot"]
+[ext_resource type="PackedScene" uid="uid://sf4cxl8op2tv" path="res://MetalEngineBase/Utils/ResourcePicker.tscn" id="3_3f3q7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sjhrq"]
+content_margin_left = 6.0
+content_margin_top = 6.0
+content_margin_right = 6.0
+content_margin_bottom = 6.0
+texture = ExtResource("2_m6ys5")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 16, 16)
+modulate_color = Color(1, 0.95, 0, 1)
+
+[node name="BaseDialogueNode" unique_id=462244291 node_paths=PackedStringArray("resourceLoc", "spinB") groups=["DialogueNode"] instance=ExtResource("1_qbeot")]
+offset_left = -305.0
+offset_top = -284.0
+offset_right = 305.0
+offset_bottom = 284.0
+theme_override_styles/titlebar = SubResource("StyleBoxTexture_sjhrq")
+theme_override_styles/titlebar_selected = SubResource("StyleBoxTexture_sjhrq")
+script = ExtResource("2_qbeot")
+resourceLoc = NodePath("VBoxContainer/Option")
+spinB = NodePath("VBoxContainer/SpinBox")
+
+[node name="Option" parent="VBoxContainer" parent_id_path=PackedInt32Array(887160852) index="0" unique_id=316868228 instance=ExtResource("3_3f3q7")]
+layout_mode = 2
+size_flags_vertical = 1
+resource_Tyoes = PackedStringArray("*.tres")
+
+[node name="Label" type="Label" parent="VBoxContainer" parent_id_path=PackedInt32Array(887160852) index="1" unique_id=1595516742]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Locate Village"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpinBox" type="SpinBox" parent="VBoxContainer" parent_id_path=PackedInt32Array(887160852) index="2" unique_id=1870313869]
+layout_mode = 2
+max_value = 1000000.0
+step = 100.0
+
+[connection signal="Changed" from="VBoxContainer/Option" to="." method="_on_option_changed"]
+[connection signal="value_changed" from="VBoxContainer/SpinBox" to="." method="_on_spin_box_value_changed"]
